@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I love you</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #ffc0cb; /* خلفية وردية */
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family:"comic sana MS" ;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 2;
+      font-size: 100px;
+      color: white;
+      text-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      color: white;
+      font-size: 20px;
+      animation: floatUp 5s linear forwards;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>I love you</h1>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";   // مكان عشوائي
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px"; // حجم عشوائي
+      document.body.appendChild(heart);
+
+      // حذف القلب بعد انتهاء الأنيميشن
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    // كل نصف ثانية يطلع قلب جديد
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
